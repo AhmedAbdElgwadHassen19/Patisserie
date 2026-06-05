@@ -1,0 +1,73 @@
+/* Custom Styling for Dolcia House */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: #FFFDF9;
+  color: #3C2D2E;
+}
+
+.brand-title {
+  font-family: 'Amiri', serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDF9;
+}
+::-webkit-scrollbar-thumb {
+  background: #BE185D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #881337;
+}
+
+/* View animations */
+.view-section {
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.view-section.hidden {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Image loader effects */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Custom styles for tables scrollbar */
+.custom-table-container::-webkit-scrollbar {
+  height: 6px;
+}
+.custom-table-container::-webkit-scrollbar-thumb {
+  background: #D97706;
+  border-radius: 3px;
+}
+
+/* Soft transition effects */
+.hover-scale {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+/* Custom spin for loading icons */
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

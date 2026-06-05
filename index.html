@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دولشيا هاوس | Dolcia House - بيت الحلويات الفاخرة</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="دولشيا هاوس يقدم تشكيلة فاخرة من الكيك، التشيز كيك، الكوكيز وعلب الهدايا المصنوعة بحب وشغف بأجود المكونات الطبيعية في مصر.">
+  <meta name="keywords" content="دولشيا هاوس, حلويات فاخرة, كيك عيد ميلاد, تشيز كيك, كوكيز, شوكولاتة بلجيكية, حلويات مصر">
+  <meta name="author" content="Dolcia House">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styling File -->
+  <link rel="stylesheet" href="style.css?v=1.4">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-berry-200 selection:text-berry-900">
+
+  <!-- TOP PROMO BANNER -->
+  <div class="bg-berry-900 text-cream-50 text-center py-2 px-4 text-xs md:text-sm font-semibold tracking-wide flex justify-center items-center gap-2 border-b border-berry-800 z-50">
+    <i data-lucide="sparkles" class="w-4 h-4 text-gold-200 animate-pulse"></i>
+    <span>توصيل مجاني للطلبات بقيمة ١,٥٠٠ ج.م أو أكثر لجميع مناطق القاهرة والجيزة!</span>
+  </div>
+
+  <!-- STICKY TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-berry-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('storefront')">
+          <div class="w-12 h-12 rounded-full bg-berry-700 flex items-center justify-center shadow-lg border border-gold-200">
+            <i data-lucide="cake" class="w-6 h-6 text-gold-100"></i>
+          </div>
+          <div>
+            <h1 class="brand-title text-2xl font-bold text-berry-700 leading-tight">دولشيا هاوس</h1>
+            <span class="text-[10px] text-gold-600 block tracking-widest -mt-1 uppercase">Dolcia House</span>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+          <button onclick="navigateTo('storefront', 'hero-section')" class="hover:text-berry-700 transition-colors flex items-center gap-1">الرئيسية</button>
+          <button onclick="navigateTo('storefront', 'menu-section')" class="hover:text-berry-700 transition-colors flex items-center gap-1">قائمة الحلويات</button>
+          <button onclick="navigateTo('storefront', 'about-section')" class="hover:text-berry-700 transition-colors flex items-center gap-1">قصتنا</button>
+          <button onclick="navigateTo('storefront', 'contact-section')" class="hover:text-berry-700 transition-colors flex items-center gap-1">اتصل بنا</button>
+          <button onclick="navigateTo('admin')" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-berry-50 hover:text-berry-700 text-stone-600 transition flex items-center gap-1">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-berry-700"></i>
+            <span>لوحة التحكم</span>
+          </button>
+        </nav>
+
+        <!-- Action Buttons (Cart + Menu Mobile) -->
+        <div class="flex items-center gap-4">
+          <!-- Cart trigger button -->
+          <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-full text-berry-800 bg-berry-50 hover:bg-berry-100 border border-berry-100 transition-all hover:scale-105" id="cart-nav-btn">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-counter" class="absolute -top-1 -left-1 bg-gold-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-cream-50 animate-bounce">0</span>
+          </button>
+
+          <!-- Mobile menu toggle -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-stone-600 hover:bg-stone-100 transition">
+            <i data-lucide="menu" class="w-6 h-6" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-berry-100 bg-cream-50 px-4 py-4 space-y-3 shadow-inner">
+      <button onclick="navigateTo('storefront', 'hero-section'); toggleMobileMenu();" class="block w-full text-right py-2 text-stone-700 hover:text-berry-700 font-medium">الرئيسية</button>
+      <button onclick="navigateTo('storefront', 'menu-section'); toggleMobileMenu();" class="block w-full text-right py-2 text-stone-700 hover:text-berry-700 font-medium">قائمة الحلويات</button>
+      <button onclick="navigateTo('storefront', 'about-section'); toggleMobileMenu();" class="block w-full text-right py-2 text-stone-700 hover:text-berry-700 font-medium">قصتنا</button>
+      <button onclick="navigateTo('storefront', 'contact-section'); toggleMobileMenu();" class="block w-full text-right py-2 text-stone-700 hover:text-berry-700 font-medium">اتصل بنا</button>
+      <button onclick="navigateTo('admin'); toggleMobileMenu();" class="w-full text-right py-2.5 px-3 rounded-lg bg-stone-100 text-stone-700 hover:bg-berry-50 hover:text-berry-700 font-medium flex items-center gap-2">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-berry-700"></i>
+        <span>لوحة التحكم (المدير)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER FOR VIEWS -->
+  <main class="flex-grow">
+
+    <!-- 1. STOREFRONT VIEW -->
+    <section id="storefront-view" class="view-section">
+      
+      <!-- HERO SECTION -->
+      <div id="hero-section" class="relative overflow-hidden bg-gradient-to-b from-cream-100 via-rose-50/20 to-cream-50 py-16 md:py-24">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#BE185D_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Hero Text content -->
+            <div class="text-right space-y-6">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-100 text-berry-700 border border-rose-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-berry-700 animate-ping"></span>
+                مخبوزات طازجة يومياً وبحب
+              </span>
+              <h2 class="brand-title text-4xl sm:text-5xl lg:text-6xl font-bold text-berry-900 leading-tight">
+                حكاياتٌ تُروى بالشوكولاتة،<br>
+                <span class="text-gold-600">وحلوى تُصنع بالحب.</span>
+              </h2>
+              <p class="text-stone-600 text-base sm:text-lg max-w-xl leading-relaxed">
+                نقدم لكم في دولشيا هاوس تشكيلة فاخرة من الكيك، البراونيز، الكوكيز وجاتوه الموس المحضر يدوياً بأيدي أمهر الخبازين، مستخدمين أفضل المكونات الطبيعية.
+              </p>
+              
+              <!-- CTA Buttons -->
+              <div class="flex flex-wrap gap-4 pt-2">
+                <button onclick="navigateTo('storefront', 'menu-section')" class="px-8 py-3.5 rounded-full bg-berry-700 text-white font-semibold shadow-lg hover:bg-berry-800 transition-all hover:scale-105 flex items-center gap-2">
+                  <span>اطلب الآن</span>
+                  <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <button onclick="navigateTo('storefront', 'about-section')" class="px-8 py-3.5 rounded-full border border-berry-200 hover:border-berry-400 text-berry-900 font-semibold bg-white/50 backdrop-blur-sm transition-all hover:bg-white flex items-center gap-2">
+                  <span>اقرأ قصتنا</span>
+                  <i data-lucide="sparkles" class="w-5 h-5 text-gold-600"></i>
+                </button>
+              </div>
+
+              <!-- Brand Highlights in Hero -->
+              <div class="grid grid-cols-3 gap-4 pt-8 border-t border-stone-200/60 max-w-lg">
+                <div>
+                  <h4 class="text-xl font-bold text-berry-800">١٠٠٪</h4>
+                  <p class="text-xs text-stone-500">مكونات طبيعية فاخرة</p>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-berry-800">طازج</h4>
+                  <p class="text-xs text-stone-500">خبيز يومي طازج</p>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-berry-800">توصيل سريع</h4>
+                  <p class="text-xs text-stone-500">خلال ساعات محددة</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Image / Styled Card Showcase -->
+            <div class="relative flex justify-center lg:justify-end">
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-berry-100 rounded-full blur-3xl opacity-60"></div>
+              
+              <!-- Main Feature Card -->
+              <div class="relative w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-berry-100 p-6 flex flex-col gap-5 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                <div class="relative h-64 rounded-2xl overflow-hidden bg-rose-50 flex items-center justify-center">
+                  <span class="absolute top-3 right-3 z-10 px-3 py-1 text-xs font-semibold bg-gold-600 text-white rounded-full shadow-md">
+                    الأكثر طلباً هذا الأسبوع 🌟
+                  </span>
+                  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="تورتة الشوكولاتة الفاخرة" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-bold text-lg text-berry-900">تورتة فدج الشوكولاتة الملكية</h3>
+                    <p class="text-xs text-stone-500 mt-1">كيك الشوكولاتة الغني بكريمة فدج الكاكاو الفاخرة ورقائق الشوكولاتة البلجيكية.</p>
+                  </div>
+                  <span class="text-lg font-extrabold text-berry-700 shrink-0">٩٥٠ ج.م</span>
+                </div>
+                
+                <button onclick="quickAddSeedToCart(7)" class="w-full py-3 rounded-xl bg-berry-50 text-berry-800 border border-berry-100 hover:bg-berry-700 hover:text-white font-semibold transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>أضف للسلة سريعاً</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES SECTION -->
+      <section class="py-12 bg-white border-y border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            
+            <div class="p-6 flex flex-col items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-berry-50 flex items-center justify-center border border-berry-100 text-berry-700">
+                <i data-lucide="heart" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-stone-800">مصنوع يدويًا بحب</h3>
+              <p class="text-sm text-stone-500 max-w-xs">نصنع كل قطعة حلوى بكل عناية وشغف لتمنحك متعة تذوق استثنائية.</p>
+            </div>
+
+            <div class="p-6 flex flex-col items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-berry-50 flex items-center justify-center border border-berry-100 text-berry-700">
+                <i data-lucide="truck" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-stone-800">توصيل بسيارات مبردة</h3>
+              <p class="text-sm text-stone-500 max-w-xs">نضمن وصول حلوياتك مبردة وطازجة تمامًا كما تم إعدادها بالفرن.</p>
+            </div>
+
+            <div class="p-6 flex flex-col items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-berry-50 flex items-center justify-center border border-berry-100 text-berry-700">
+                <i data-lucide="gift" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-stone-800">تغليف هدايا ملكي</h3>
+              <p class="text-sm text-stone-500 max-w-xs">تغليف فاخر وأنيق يجعل من الحلويات هدية مثالية تسعد من تحب.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU SECTION (Filter & Products Grid) -->
+      <section id="menu-section" class="py-16 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center space-y-3 mb-12">
+            <h2 class="brand-title text-3xl md:text-4xl font-bold text-berry-900">قائمة الحلويات الفاخرة</h2>
+            <p class="text-stone-500 max-w-xl mx-auto text-sm md:text-base">استكشف تشكيلاتنا الفاخرة واللذيذة، وانتق ما يسعد يومك ومناسباتك.</p>
+            <div class="w-24 h-1 bg-gold-500 mx-auto rounded-full mt-2"></div>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="flex justify-center flex-wrap gap-2 md:gap-4 mb-10" id="category-filters-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Products Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="products-grid">
+            <!-- Rendered dynamically -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ABOUT US SECTION -->
+      <section id="about-section" class="py-20 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="relative">
+              <div class="absolute -top-6 -right-6 w-32 h-32 bg-gold-100 rounded-full opacity-60 blur-xl"></div>
+              <div class="relative border-4 border-gold-200 rounded-3xl overflow-hidden shadow-2xl p-2 bg-white">
+                <div class="h-96 rounded-2xl bg-cream-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="تحضير المخبوزات" class="w-full h-full object-cover" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 text-right">
+              <span class="text-sm font-semibold tracking-wider text-gold-600 uppercase">عن دولشيا هاوس</span>
+              <h2 class="brand-title text-3xl sm:text-4xl font-bold text-berry-900 leading-snug">نحن لا نخبز فقط الكيك، بل نخبز السعادة والمودة!</h2>
+              <p class="text-stone-600 leading-relaxed">
+                بدأت رحلة دولشيا هاوس في قلب القاهرة بشغف كبير لصناعة حلويات كلاسيكية بلمسة عصرية مبتكرة. نهتم بكل التفاصيل، بدءاً من انتقاء المكونات الفاخرة مثل زبدة الكاكاو البلجيكية، والمكسرات الطازجة، والفاكهة اليومية.
+              </p>
+              
+              <div class="grid grid-cols-2 gap-6 pt-4">
+                <div class="border-r-2 border-gold-500 pr-4">
+                  <h4 class="font-bold text-stone-800 text-lg">خامات فاخرة</h4>
+                  <p class="text-stone-500 text-sm mt-1">تفتيش مستمر على المكونات واستعمال بلجيكي للكاكاو.</p>
+                </div>
+                <div class="border-r-2 border-gold-500 pr-4">
+                  <h4 class="font-bold text-stone-800 text-lg">شغف الإتقان</h4>
+                  <p class="text-stone-500 text-sm mt-1">كل قطعة حلويات هي لوحة فنية مخبوزة بشكل فريد.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS SECTION (آراء العملاء) -->
+      <section id="reviews-section" class="py-20 bg-cream-50 border-t border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center space-y-3 mb-16">
+            <h2 class="brand-title text-3xl md:text-4xl font-bold text-berry-900">ماذا يقول عملاؤنا؟</h2>
+            <p class="text-stone-500 max-w-xl mx-auto text-sm md:text-base">آراء عملائنا هي مصدر فخرنا المستمر وشهادة نعتز بها.</p>
+            <div class="w-24 h-1 bg-gold-500 mx-auto rounded-full mt-2"></div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Review 1 -->
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100 relative">
+              <i data-lucide="quote" class="absolute top-6 right-6 w-10 h-10 text-berry-100"></i>
+              <div class="flex items-center gap-1 mb-4 text-gold-500">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-stone-600 mb-6 leading-relaxed relative z-10 text-sm">"أفضل تورتة شوكولاتة ذقتها في حياتي! الطعم غني جداً والشوكولاتة البلجيكية واضحة في كل قطعة. التغليف كان ممتازاً ووصلت في الموعد."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-berry-100 flex items-center justify-center text-berry-700 font-bold">ن</div>
+                <div>
+                  <h4 class="font-bold text-stone-800 text-sm">نورهان أحمد</h4>
+                  <span class="text-xs text-stone-400">القاهرة</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Review 2 -->
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100 relative">
+              <i data-lucide="quote" class="absolute top-6 right-6 w-10 h-10 text-berry-100"></i>
+              <div class="flex items-center gap-1 mb-4 text-gold-500">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-stone-600 mb-6 leading-relaxed relative z-10 text-sm">"طلبت بوكس هدايا السعادة لصديقتي، التغليف يجنن حرفياً والماكارون يذوب في الفم. شكراً دولشيا هاوس على هذه التجربة الرائعة."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-berry-100 flex items-center justify-center text-berry-700 font-bold">س</div>
+                <div>
+                  <h4 class="font-bold text-stone-800 text-sm">سارة محمود</h4>
+                  <span class="text-xs text-stone-400">الإسكندرية</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100 relative">
+              <i data-lucide="quote" class="absolute top-6 right-6 w-10 h-10 text-berry-100"></i>
+              <div class="flex items-center gap-1 mb-4 text-gold-500">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 text-stone-300"></i>
+              </div>
+              <p class="text-stone-600 mb-6 leading-relaxed relative z-10 text-sm">"التشيز كيك لا يُعلى عليه! طعم الجبنة موزون جداً مع التوت. الملاحظة الوحيدة أن الطلب تأخر نصف ساعة عن الموعد، لكن الطعم يعوض."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-berry-100 flex items-center justify-center text-berry-700 font-bold">م</div>
+                <div>
+                  <h4 class="font-bold text-stone-800 text-sm">محمد طارق</h4>
+                  <span class="text-xs text-stone-400">الجيزة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT US SECTION (اتصل بنا) -->
+      <section id="contact-section" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-8 text-right">
+              <div>
+                <span class="text-sm font-semibold tracking-wider text-gold-600 uppercase">تواصل معنا</span>
+                <h2 class="brand-title text-3xl sm:text-4xl font-bold text-berry-900 mt-2 mb-4">نحن دائماً هنا لخدمتك!</h2>
+                <p class="text-stone-600 leading-relaxed">
+                  سواء كنت تريد طلب حلويات لمناسبة خاصة، أو لديك استفسار عن منيو دولشيا هاوس، فريقنا متواجد للرد عليك في أسرع وقت.
+                </p>
+              </div>
+
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-berry-50 flex items-center justify-center text-berry-700 shrink-0">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-stone-800">العنوان</h4>
+                    <p class="text-stone-500 text-sm mt-1">١٢ شارع النزهة، مصر الجديدة، القاهرة، مصر</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-berry-50 flex items-center justify-center text-berry-700 shrink-0">
+                    <i data-lucide="phone" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-stone-800">رقم الهاتف / واتساب</h4>
+                    <p class="text-stone-500 text-sm mt-1" dir="ltr">+20 100 234 5678</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-berry-50 flex items-center justify-center text-berry-700 shrink-0">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-stone-800">البريد الإلكتروني</h4>
+                    <p class="text-stone-500 text-sm mt-1">hello@dolciahouse.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-cream-50 p-8 rounded-3xl border border-stone-200 shadow-sm">
+              <h3 class="text-xl font-bold text-stone-800 mb-6">أرسل لنا رسالة</h3>
+              <form onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.'); this.reset();" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-semibold text-stone-700 mb-1">الاسم الكامل</label>
+                  <input type="text" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 text-sm" placeholder="أدخل اسمك هنا">
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-stone-700 mb-1">رقم الهاتف</label>
+                  <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 text-sm" placeholder="أدخل رقمك للتواصل">
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-stone-700 mb-1">رسالتك</label>
+                  <textarea required rows="4" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 text-sm" placeholder="اكتب استفسارك أو طلبك هنا..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-berry-700 text-white font-bold hover:bg-berry-800 transition-colors shadow-md flex items-center justify-center gap-2">
+                  <span>إرسال الرسالة</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- 2. CHECKOUT VIEW -->
+    <section id="checkout-view" class="view-section hidden py-16 bg-cream-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-stone-200">
+          <button onclick="navigateTo('storefront', 'menu-section')" class="flex items-center gap-2 text-stone-600 hover:text-berry-700 font-medium transition">
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            <span>العودة للمتجر</span>
+          </button>
+          <h2 class="brand-title text-2xl md:text-3xl font-bold text-berry-900">إتمام الشراء والطلب</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Checkout Form -->
+          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-200">
+            <h3 class="text-lg font-bold text-stone-800 mb-6 flex items-center gap-2">
+              <i data-lucide="user-check" class="w-5 h-5 text-berry-700"></i>
+              <span>بيانات التوصيل والشحن</span>
+            </h3>
+            
+            <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="space-y-5">
+              <div>
+                <label for="cust-name" class="block text-sm font-semibold text-stone-700 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
+                <input type="text" id="cust-name" required placeholder="مثال: أحمد محمد عبد الرحمن"
+                       class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 focus:border-transparent text-sm">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cust-phone" class="block text-sm font-semibold text-stone-700 mb-1">رقم الهاتف (واتساب) <span class="text-red-500">*</span></label>
+                  <input type="tel" id="cust-phone" required placeholder="مثال: 01012345678" pattern="01[0125][0-9]{8}" title="يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقم"
+                         class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 focus:border-transparent text-sm">
+                </div>
+                <div>
+                  <label for="cust-city" class="block text-sm font-semibold text-stone-700 mb-1">المحافظة / المدينة <span class="text-red-500">*</span></label>
+                  <select id="cust-city" required onchange="calculateCartTotals()"
+                          class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 focus:border-transparent text-sm bg-white">
+                    <option value="القاهرة" selected>القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="طنطا">طنطا</option>
+                    <option value="المنصورة">المنصورة</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cust-address" class="block text-sm font-semibold text-stone-700 mb-1">العنوان بالتفصيل <span class="text-red-500">*</span></label>
+                <input type="text" id="cust-address" required placeholder="رقم الشارع، اسم العمارة، الطابق، علامة مميزة"
+                       class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 focus:border-transparent text-sm">
+              </div>
+
+              <div>
+                <label for="cust-notes" class="block text-sm font-semibold text-stone-700 mb-1">ملاحظات خاصة (اختياري)</label>
+                <textarea id="cust-notes" placeholder="اكتب عبارات تهنئة أو أي تعليمات خاصة بالتوصيل هنا..." rows="3"
+                          class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 focus:border-transparent text-sm"></textarea>
+              </div>
+
+              <div class="pt-4">
+                <button type="submit" class="w-full py-4 rounded-xl bg-berry-700 text-white font-bold text-lg hover:bg-berry-800 transition shadow-lg flex items-center justify-center gap-2">
+                  <i data-lucide="check-circle" class="w-6 h-6"></i>
+                  <span>تأكيد الطلب وإتمام الشراء</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="lg:col-span-5 bg-stone-50 p-6 rounded-2xl border border-stone-200 flex flex-col gap-6 sticky top-24">
+            <h3 class="text-lg font-bold text-stone-800 flex items-center gap-2 pb-3 border-b border-stone-200">
+              <i data-lucide="clipboard-list" class="w-5 h-5 text-gold-600"></i>
+              <span>ملخص الطلب</span>
+            </h3>
+
+            <div class="divide-y divide-stone-200 max-h-80 overflow-y-auto pr-1" id="checkout-items-list">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div id="checkout-free-ship-box" class="bg-rose-50 border border-rose-100 rounded-xl p-4 flex flex-col gap-2">
+              <span id="checkout-free-ship-message" class="text-xs font-semibold text-berry-800"></span>
+              <div class="w-full bg-rose-200 h-2 rounded-full overflow-hidden">
+                <div id="checkout-free-ship-progress" class="bg-berry-600 h-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-3 border-t border-stone-200">
+              <div class="flex justify-between text-sm text-stone-600">
+                <span>المجموع الفرعي:</span>
+                <span id="checkout-subtotal">٠ ج.م</span>
+              </div>
+              <div class="flex justify-between text-sm text-stone-600">
+                <span>تكلفة الشحن:</span>
+                <span id="checkout-shipping">٠ ج.م</span>
+              </div>
+              <div class="flex justify-between text-lg font-bold text-berry-900 pt-3 border-t border-stone-200">
+                <span>الإجمالي الكلي:</span>
+                <span id="checkout-total">٠ ج.م</span>
+              </div>
+            </div>
+            
+            <p class="text-[11px] text-stone-400 text-center">* الدفع عند الاستلام نقداً أو بالفيزا.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. SUCCESS VIEW -->
+    <section id="success-view" class="view-section hidden py-20 bg-white">
+      <div class="max-w-2xl mx-auto px-4 text-center">
+        <div class="w-20 h-20 bg-green-100 border-2 border-green-500 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+          <i data-lucide="check" class="w-10 h-10 text-green-600"></i>
+        </div>
+
+        <h2 class="brand-title text-3xl font-bold text-berry-900 mb-2">تم تسجيل طلبك بنجاح!</h2>
+        <p class="text-stone-500 text-sm mb-6">شكرًا لاختيارك دولشيا هاوس، يسعدنا تلبية ذوقك الفاخر.</p>
+        
+        <div class="bg-cream-50 border border-rose-100 rounded-2xl p-6 mb-8 text-right space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-rose-200">
+            <span class="text-stone-500 text-sm">رقم المعاملة:</span>
+            <span class="font-mono font-bold text-berry-700 text-lg" id="success-order-id">DH-2026-0000</span>
+          </div>
+          <div class="space-y-2 text-stone-600 text-sm">
+            <p><strong>العميل:</strong> <span id="success-cust-name">-</span></p>
+            <p><strong>رقم الموبايل:</strong> <span id="success-cust-phone">-</span></p>
+            <p><strong>موقع التوصيل:</strong> <span id="success-cust-address">-</span></p>
+            <p><strong>طريقة الدفع:</strong> الدفع عند الاستلام</p>
+            <p><strong>القيمة الإجمالية:</strong> <span id="success-order-total" class="font-bold text-berry-800">-</span></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#" id="whatsapp-order-btn" target="_blank"
+             class="px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-full shadow-lg transition flex items-center justify-center gap-2">
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+            <span>إرسال الطلب عبر الواتساب لتأكيد أسرع</span>
+          </a>
+          <button onclick="navigateTo('storefront')"
+                  class="px-8 py-4 border border-berry-200 hover:border-berry-400 text-berry-800 font-bold rounded-full transition bg-white flex items-center justify-center gap-2">
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            <span>العودة للمتجر الرئيسي</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ADMIN DASHBOARD VIEW -->
+    <section id="admin-view" class="view-section hidden bg-stone-100 min-h-screen">
+      <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-berry-900 text-cream-50 flex flex-col border-l border-berry-800 shrink-0">
+          <div class="p-6 border-b border-berry-800 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-600 flex items-center justify-center border border-gold-200">
+              <i data-lucide="settings" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-md leading-tight text-white">لوحة الإدارة</h3>
+              <span class="text-xs text-rose-300">دولشيا هاوس ديمو</span>
+            </div>
+          </div>
+          
+          <nav class="flex-grow p-4 space-y-1">
+            <button onclick="switchAdminTab('dashboard')" id="admin-tab-btn-dashboard"
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition bg-berry-800 text-white shadow-inner">
+              <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+              <span>الرئيسية والإحصائيات</span>
+            </button>
+            <button onclick="switchAdminTab('orders')" id="admin-tab-btn-orders"
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition text-rose-200 hover:bg-berry-800 hover:text-white">
+              <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+              <span>إدارة الطلبات</span>
+            </button>
+            <button onclick="navigateTo('storefront')"
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition text-rose-200 hover:bg-berry-800 hover:text-white mt-12 border-t border-berry-800 pt-6">
+              <i data-lucide="store" class="w-5 h-5"></i>
+              <span>العودة للمتجر الرئيسي</span>
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main Admin Panel Content -->
+        <main class="flex-grow p-6 sm:p-8 space-y-8 min-w-0 overflow-x-hidden">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-300">
+            <div>
+              <h2 class="text-2xl font-bold text-stone-800" id="admin-page-title">لوحة معلومات المبيعات</h2>
+              <p class="text-stone-500 text-xs mt-1">تحديث حي ومباشر للمبيعات والعملاء وعمليات التوصيل</p>
+            </div>
+            
+            <div class="flex items-center gap-2 text-sm text-stone-600 bg-white px-4 py-2 rounded-xl shadow-sm border border-stone-200 w-fit">
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-ping"></span>
+              <span>مفتوح: وضع المحاكاة التفاعلية</span>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB: DASHBOARD -->
+          <div id="admin-tab-dashboard" class="space-y-8">
+            
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex items-center justify-between">
+                <div class="space-y-2">
+                  <span class="text-xs font-semibold text-stone-400">إجمالي المبيعات النشطة</span>
+                  <h3 class="text-2xl font-black text-berry-900" id="kpi-revenue">٠ ج.م</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-berry-50 flex items-center justify-center text-berry-700">
+                  <i data-lucide="banknote" class="w-6 h-6"></i>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex items-center justify-between">
+                <div class="space-y-2">
+                  <span class="text-xs font-semibold text-stone-400">إجمالي الطلبات المستلمة</span>
+                  <h3 class="text-2xl font-black text-stone-800" id="kpi-orders-count">٠</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center text-gold-600">
+                  <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex items-center justify-between">
+                <div class="space-y-2">
+                  <span class="text-xs font-semibold text-stone-400">الطلبات الجديدة (معلقة)</span>
+                  <h3 class="text-2xl font-black text-yellow-600" id="kpi-new-count">٠</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center text-yellow-600">
+                  <i data-lucide="clock" class="w-6 h-6 animate-spin-slow"></i>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex items-center justify-between">
+                <div class="space-y-2">
+                  <span class="text-xs font-semibold text-stone-400">نسبة نجاح التوصيل</span>
+                  <h3 class="text-2xl font-black text-green-700" id="kpi-delivery-rate">٠٪</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600">
+                  <i data-lucide="truck" class="w-6 h-6"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Interactive Seeder -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center font-sans">
+              <div class="space-y-3">
+                <h3 class="text-lg font-bold text-stone-800 flex items-center gap-2">
+                  <i data-lucide="database" class="w-5 h-5 text-berry-700"></i>
+                  <span>توليد بيانات اختبارية سريعة</span>
+                </h3>
+                <p class="text-stone-500 text-sm leading-relaxed">
+                  يمكنك إضافة طلب عشوائي محاكي يحمل اسماً مصرياً واقعياً وعنواناً ومنتجات عشوائية لتجربة آلية تحديث الإحصائيات الفورية، والبحث، والفرز، والتصفية والصفحات المتعددة.
+                </p>
+              </div>
+              <div class="flex justify-start lg:justify-end gap-3 flex-wrap">
+                <button onclick="injectRandomOrder()" class="px-6 py-3 bg-berry-700 hover:bg-berry-850 text-white font-semibold rounded-xl text-xs sm:text-sm transition shadow-md flex items-center gap-2">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>إضافة طلب محاكي جديد</span>
+                </button>
+                <button onclick="resetToInitialSeedData()" class="px-6 py-3 border border-stone-300 hover:border-stone-400 text-stone-600 font-semibold bg-stone-50 rounded-xl text-xs sm:text-sm transition flex items-center gap-2">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  <span>إعادة ضبط البيانات للبداية</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Recent Orders Preview -->
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-stone-800">أحدث العمليات الجارية</h3>
+              <button onclick="switchAdminTab('orders')" class="text-xs font-semibold text-berry-700 hover:text-berry-900 transition flex items-center gap-1">
+                <span>تصفح كل الطلبات بالتفصيل</span>
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+            </div>
+            
+            <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+              <div class="overflow-x-auto custom-table-container">
+                <table class="w-full text-right text-sm border-collapse">
+                  <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 font-semibold">
+                    <tr>
+                      <th class="p-4 whitespace-nowrap">رقم المعاملة</th>
+                      <th class="p-4 whitespace-nowrap">العميل</th>
+                      <th class="p-4 whitespace-nowrap">المدينة</th>
+                      <th class="p-4 whitespace-nowrap">التاريخ</th>
+                      <th class="p-4 whitespace-nowrap">الإجمالي</th>
+                      <th class="p-4 whitespace-nowrap">الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quick-orders-tbody" class="divide-y divide-stone-100 text-stone-600">
+                    <!-- Dynamic rendering -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ADMIN TAB: ORDERS MANAGEMENT -->
+          <div id="admin-tab-orders" class="space-y-6 hidden">
+            
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap gap-2 pb-2 border-b border-stone-100">
+                <button onclick="filterOrdersByStatus('الكل')" id="status-btn-الكل" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-berry-700 text-white shadow-sm">الكل</button>
+                <button onclick="filterOrdersByStatus('جديد')" id="status-btn-جديد" class="px-4 py-2 rounded-xl text-xs font-bold transition text-stone-500 bg-stone-50 hover:bg-stone-100">جديد</button>
+                <button onclick="filterOrdersByStatus('مؤكد')" id="status-btn-مؤكد" class="px-4 py-2 rounded-xl text-xs font-bold transition text-stone-500 bg-stone-50 hover:bg-stone-100">مؤكد</button>
+                <button onclick="filterOrdersByStatus('تم التسليم')" id="status-btn-تم التسليم" class="px-4 py-2 rounded-xl text-xs font-bold transition text-stone-500 bg-stone-50 hover:bg-stone-100">تم التسليم</button>
+                <button onclick="filterOrdersByStatus('ملغي')" id="status-btn-ملغي" class="px-4 py-2 rounded-xl text-xs font-bold transition text-stone-500 bg-stone-50 hover:bg-stone-100">ملغي</button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-grow">
+                  <input type="text" id="order-search-input" oninput="handleOrderSearch(event)" placeholder="البحث برقم الطلب، اسم العميل، أو رقم الهاتف..."
+                         class="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-berry-700 text-sm">
+                  <div class="absolute inset-y-0 left-3 flex items-center text-stone-400 pointer-events-none">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                
+                <select id="order-city-filter" onchange="handleCityFilterChange(event)"
+                        class="px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry-700">
+                  <option value="الكل">كل المحافظات</option>
+                  <option value="القاهرة">القاهرة</option>
+                  <option value="الجيزة">الجيزة</option>
+                  <option value="الإسكندرية">الإسكندرية</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="المنصورة">المنصورة</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+              <div class="overflow-x-auto custom-table-container">
+                <table class="w-full text-right text-sm border-collapse">
+                  <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 font-semibold">
+                    <tr>
+                      <th class="p-4 whitespace-nowrap">رقم المعاملة</th>
+                      <th class="p-4 whitespace-nowrap">العميل</th>
+                      <th class="p-4 whitespace-nowrap">الهاتف</th>
+                      <th class="p-4 whitespace-nowrap">المدينة</th>
+                      <th class="p-4 whitespace-nowrap">التاريخ</th>
+                      <th class="p-4 whitespace-nowrap">الإجمالي</th>
+                      <th class="p-4 whitespace-nowrap">الحالة</th>
+                      <th class="p-4 text-center whitespace-nowrap">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody" class="divide-y divide-stone-100 text-stone-600">
+                    <!-- Dynamic rendering -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="bg-stone-50 px-6 py-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span class="text-xs text-stone-500 font-semibold" id="pagination-info">
+                  عرض ١-٥ من أصل ١٥ عنصر
+                </span>
+                <div class="flex items-center gap-1.5" id="pagination-controls">
+                  <!-- Dynamic rendering -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </main>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact-section" class="bg-stone-900 text-stone-300 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-right">
+        
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-berry-700 flex items-center justify-center shadow-lg border border-gold-200">
+              <i data-lucide="cake" class="w-5 h-5 text-gold-100"></i>
+            </div>
+            <div>
+              <h3 class="brand-title text-xl font-bold text-white leading-tight">دولشيا هاوس</h3>
+              <span class="text-[9px] text-gold-400 block tracking-widest uppercase -mt-0.5">Dolcia House</span>
+            </div>
+          </div>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            بيت الحلويات والمخبوزات الكلاسيكية المصنوعة يدوياً بجودة وحب. نسعى دائماً لمنحكم أسعد اللحظات بمذاقاتنا الفخمة.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-white border-r-2 border-gold-500 pr-2">ساعات العمل</h4>
+          <ul class="text-xs text-stone-400 space-y-2.5">
+            <li>السبت - الخميس: ١٠:٠٠ ص - ١١:٠٠ م</li>
+            <li>الجمعة: ١:٠٠ م - ١٢:٠٠ ص</li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-white border-r-2 border-gold-500 pr-2">روابط سريعة</h4>
+          <ul class="text-xs text-stone-400 space-y-2.5">
+            <li><button onclick="navigateTo('storefront', 'hero-section')" class="hover:text-gold-500 transition">الرئيسية</button></li>
+            <li><button onclick="navigateTo('storefront', 'menu-section')" class="hover:text-gold-500 transition">قائمة الحلويات</button></li>
+            <li><button onclick="navigateTo('storefront', 'about-section')" class="hover:text-gold-500 transition">قصة المخبز</button></li>
+            <li><button onclick="navigateTo('admin')" class="hover:text-gold-500 transition flex items-center gap-1"><i data-lucide="shield-alert" class="w-3.5 h-3.5 text-berry-700"></i> لوحة الإدارة</button></li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-white border-r-2 border-gold-500 pr-2">اتصل بنا بمصر</h4>
+          <ul class="text-xs text-stone-400 space-y-3">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0"></i>
+              <span>١٥ شارع التسعين الشمالي، التجمع الخامس، القاهرة</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-gold-500 shrink-0"></i>
+              <span dir="ltr">+20 100 234 5678</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-stone-800 text-center text-xs text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span>جميع الحقوق محفوظة © ٢٠٢٦ دولشيا هاوس (Dolcia House)</span>
+        <span class="flex items-center gap-1">تم التطوير بنظام الحماية الفائق <i data-lucide="shield-check" class="w-4 h-4 text-gold-500"></i></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm hidden transition-opacity duration-300 opacity-0" onclick="toggleCartDrawer(false)">
+    <div id="cart-drawer" class="fixed top-0 left-0 bottom-0 w-full sm:w-[450px] bg-cream-50 h-full shadow-2xl flex flex-col z-50 transform -translate-x-full transition-transform duration-300" onclick="event.stopPropagation()">
+      
+      <div class="p-6 border-b border-berry-100 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2 text-berry-700">
+          <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+          <h3 class="text-lg font-bold">سلة المشتريات</h3>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-berry-50 text-berry-800" id="cart-drawer-count">٠ عناصر</span>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="bg-rose-50 px-6 py-3 border-b border-rose-100 flex flex-col gap-1.5">
+        <span id="cart-free-ship-message" class="text-xs font-semibold text-berry-800"></span>
+        <div class="w-full bg-rose-200 h-1.5 rounded-full overflow-hidden">
+          <div id="cart-free-ship-progress" class="bg-berry-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="flex-grow p-6 overflow-y-auto space-y-4" id="cart-items-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="p-6 border-t border-berry-100 bg-white space-y-4">
+        <div class="space-y-2 text-sm text-stone-600">
+          <div class="flex justify-between">
+            <span>المجموع الفرعي:</span>
+            <span id="cart-subtotal">٠ ج.م</span>
+          </div>
+          <div class="flex justify-between">
+            <span>التوصيل:</span>
+            <span id="cart-shipping">٥٠ ج.م</span>
+          </div>
+          <div class="flex justify-between text-lg font-bold text-berry-900 pt-2 border-t border-stone-100">
+            <span>الإجمالي:</span>
+            <span id="cart-total">٠ ج.م</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <button onclick="goToCheckout()" id="cart-checkout-btn" class="w-full py-3.5 rounded-xl bg-berry-700 text-white hover:bg-berry-800 font-bold transition flex items-center justify-center gap-2">
+            <span>الذهاب لصفحة الدفع</span>
+            <i data-lucide="credit-card" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleCartDrawer(false)" class="w-full py-3 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-600 font-semibold transition text-sm">
+            متابعة التسوق
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADMIN DETAIL MODAL OVERLAY -->
+  <div id="admin-detail-modal-overlay" class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[90vh] flex flex-col text-right">
+      
+      <div class="p-6 border-b border-stone-200 bg-stone-50 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-berry-50 flex items-center justify-center text-berry-700">
+            <i data-lucide="eye" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-stone-800" id="modal-order-id">تفاصيل المعاملة: DH-2026-0000</h3>
+            <span class="text-xs text-stone-400" id="modal-order-date">بتاريخ: ٢ يونيو ٢٠٢٦</span>
+          </div>
+        </div>
+        <button onclick="closeOrderDetailsModal()" class="p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 flex-grow">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-cream-50 p-4 rounded-xl border border-rose-100/50">
+          <div>
+            <label class="block text-xs font-semibold text-stone-500 mb-1.5">تعديل حالة الطلب الحالية:</label>
+            <select id="modal-status-select" onchange="updateModalOrderStatus()"
+                    class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-berry-700 bg-white">
+              <option value="جديد">جديد</option>
+              <option value="مؤكد">مؤكد</option>
+              <option value="تم التسليم">تم التسليم</option>
+              <option value="ملغي">ملغي</option>
+            </select>
+          </div>
+          <div class="flex flex-col justify-end">
+            <a href="#" id="modal-whatsapp-link" target="_blank"
+               class="px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold text-center flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+              <span>مراسلة العميل عبر الواتساب</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-stone-700 border-r-4 border-gold-600 pr-2">معلومات العميل والشحن</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-xs text-stone-600 bg-stone-50 p-4 rounded-xl">
+            <p><strong>اسم العميل:</strong> <span id="modal-cust-name">-</span></p>
+            <p><strong>رقم الهاتف:</strong> <a id="modal-cust-phone" class="text-berry-700 underline font-semibold" href="#">-</a></p>
+            <p><strong>المحافظة / المدينة:</strong> <span id="modal-cust-city">-</span></p>
+            <p class="md:col-span-2"><strong>العنوان التفصيلي:</strong> <span id="modal-cust-address">-</span></p>
+            <p class="md:col-span-2 text-rose-800"><strong>ملاحظات العميل:</strong> <span id="modal-cust-notes">-</span></p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-stone-700 border-r-4 border-gold-600 pr-2">مكونات الطلب</h4>
+          <div class="border border-stone-200 rounded-xl overflow-hidden">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-stone-50 text-stone-500 font-semibold border-b border-stone-200">
+                <tr>
+                  <th class="p-3">المنتج</th>
+                  <th class="p-3 text-center">الكمية</th>
+                  <th class="p-3">سعر الوحدة</th>
+                  <th class="p-3 text-left">الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody id="modal-items-tbody" class="divide-y divide-stone-100 text-stone-600">
+                <!-- Dynamic items -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2 border-t border-stone-150 pt-4 text-xs text-stone-500">
+          <div class="flex justify-between">
+            <span>المجموع الفرعي للمنتجات:</span>
+            <span id="modal-subtotal" class="font-semibold text-stone-700">٠ ج.م</span>
+          </div>
+          <div class="flex justify-between">
+            <span>رسوم شحن وتغليف:</span>
+            <span id="modal-shipping" class="font-semibold text-stone-700">٠ ج.م</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-berry-900 border-t border-stone-100 pt-2">
+            <span>القيمة الكلية للطلب:</span>
+            <span id="modal-total">٠ ج.م</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 border-t border-stone-200 bg-stone-50 flex justify-end gap-3">
+        <button onclick="closeOrderDetailsModal()" class="px-5 py-2.5 bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold rounded-xl text-xs transition">
+          إغلاق التفاصيل
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Logic Script -->
+  <script src="app.js?v=1.4"></script>
+</body>
+</html>
